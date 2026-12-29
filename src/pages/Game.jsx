@@ -20,7 +20,7 @@ const Game = () => {
         const data = await fetchCountries();
 
         const validCountries = data.filter(
-          (country) => country.flags && country.flags.png
+          (country) => country.flags && country.flags.png,
         );
         setCountries(validCountries);
         setLoading(false);
@@ -37,6 +37,7 @@ const Game = () => {
     if (countries.length > 0) {
       generateQuestion();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countries]);
 
   const generateQuestion = () => {
@@ -61,7 +62,7 @@ const Game = () => {
     }
 
     const allOptions = [correctAnswer, ...wrongAnswers].sort(
-      () => Math.random() - 0.5
+      () => Math.random() - 0.5,
     );
 
     setCurrentFlag(correctAnswer);

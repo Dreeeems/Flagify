@@ -7,8 +7,6 @@ const Home = () => {
   const [filteredCountries, setFilteredCountries] = useState([]);
   const [selectedCountries, setSelectedCountries] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [loading, setLoading] = useState(true);
-
   const addCountry = (country) => {
     if (
       selectedCountries.length < 4 &&
@@ -23,7 +21,6 @@ const Home = () => {
       try {
         const data = await fetchCountries();
         setCountries(data);
-        setLoading(false);
       } catch (err) {
         console.error("Error", err);
       }
@@ -39,7 +36,7 @@ const Home = () => {
           country.name.common
             .toLowerCase()
             .includes(searchTerm.toLocaleLowerCase()) ||
-          country.region.toLowerCase().includes(searchTerm.toLowerCase())
+          country.region.toLowerCase().includes(searchTerm.toLowerCase()),
       );
       setFilteredCountries(filtered.slice(0, 10));
     } else {
@@ -49,7 +46,7 @@ const Home = () => {
 
   const removeCountry = (countryCode) => {
     setSelectedCountries(
-      selectedCountries.filter((c) => c.cca3 !== countryCode)
+      selectedCountries.filter((c) => c.cca3 !== countryCode),
     );
   };
   return (
